@@ -1,0 +1,41 @@
+query,category,needs,hinglish,matching_products,findable_from_card_title,raw_query_matches_card
+black nehru jacket shaadi ke liye,mens_ethnic_jackets,"black, nehru, wedding",True,1,0,0
+kaala modi jacket,mens_ethnic_jackets,"black, modi",True,1,0,0
+brown jacket shaadi wala,mens_ethnic_jackets,"brown, wedding",True,1,0,0
+sleeveless nehru jacket,mens_ethnic_jackets,"sleeveless, nehru",False,2,0,0
+waistcoat for men party,mens_ethnic_jackets,waistcoat,False,7,0,0
+khadi waistcoat,mens_ethnic_jackets,"khadi, waistcoat",False,1,0,0
+tyohar ke liye jacket,mens_ethnic_jackets,festive,True,2,0,0
+jawahar jacket,mens_ethnic_jackets,jawahar,False,1,0,0
+neeli saree,sarees,blue,True,1,0,0
+hari banarasi saree,sarees,"green, banarasi",True,1,0,0
+art silk saree with blouse,sarees,art silk,False,7,0,0
+party wear georgette saree,sarees,"georgette, party",False,3,0,0
+phoolon wali printed saree,sarees,"floral, printed",True,1,0,0
+roz pehnne wali saree,sarees,daily,True,1,0,0
+golden saree,sarees,golden,False,1,0,0
+banarasi silk saree,sarees,"banarasi, silk",False,2,0,0
+peacock design saree,sarees,peacock,False,1,0,0
+kanjivaram saree,sarees,kanjivaram,False,1,0,0
+anarkali kurti,kurtis,anarkali,False,7,0,0
+rayon anarkali kurti tyohar ke liye,kurtis,"rayon, anarkali, festive",True,1,0,0
+safed kurti neeli kadhai,kurtis,"white, blue, embroidered",True,1,0,0
+embroidered georgette kurti,kurtis,"embroidered, georgette",False,2,0,0
+cotton printed kurti,kurtis,"cotton, printed",False,2,0,0
+aasmani rang ki kurti,kurtis,sky blue,True,1,0,0
+ajrakh print kurti,kurtis,ajrakh,False,1,0,0
+short kurti,kurtis,short,False,2,0,0
+straight kurti,kurtis,straight,False,4,0,0
+orange kurti,kurtis,orange,False,1,0,0
+gold plated ring set,rings,gold plated,False,8,0,0
+adjustable ring,rings,adjustable,False,4,0,0
+couple ring gift,rings,gift,False,3,0,0
+dil wali ring,rings,heart,True,3,0,0
+titli wali ring,rings,butterfly,True,1,0,0
+rose gold ring,rings,rose gold,False,1,0,0
+silver plated rings combo,rings,silver plated,False,2,0,0
+waterproof kajal,eye_makeup,waterproof,False,9,4,4
+safed kajal,eye_makeup,white,True,1,0,0
+long lasting kajal,eye_makeup,long lasting,False,5,2,2
+golden eyeliner,eye_makeup,golden,False,1,0,0
+smudge proof kajal,eye_makeup,smudge proof,False,5,4,4

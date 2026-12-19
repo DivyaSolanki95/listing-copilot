@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing Copilot</title>
+<meta name="claude:search" content="An AI tool for small online sellers: upload a product photo and describe it by voice or text in Hindi, Hinglish or English, or paste a messy existing listing, and it writes ready-to-paste listings for marketplaces, Instagram and WhatsApp, with a short title for product cards and voice. It asks for missing details, scores listing quality, and logs user-test sessions with time-to-listing and seller ratings. Similar to a catalog or listing generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--mut:light-dark(#5b5b57,#a9a9a3);--plane:light-dark(#d8d8d4,#2b2b29);--card:light-dark(#f4f4f1,#232322);--acc:#ffe600;--accInk:#111;--line:light-dark(#c9c9c4,#3a3a37);--bad:light-dark(#b42318,#ff8a7a);--ok:light-dark(#18794e,#6fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800}
+h3{font-size:16px;font-weight:600}
+header{background:var(--plane);padding:28px 20px 22px}
+.wrap{max-width:1240px;margin:0 auto}
+header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+nav{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+nav button{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+main{padding:22px 20px 60px}
+button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);color:var(--accInk)}
+.primary:disabled{opacity:.5;cursor:wait}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:10px;padding:18px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;font:16px "Hanken Grotesk",sans-serif;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+.chips input{width:auto}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.mic[aria-pressed=true]{background:var(--bad);color:#fff}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.out{display:grid;gap:14px}
+.block{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px}
+.block h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.block h3 button{min-height:36px;padding:0 12px;font-size:13px}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-size:44px;line-height:1;font-weight:800}
+.bar{height:10px;background:var(--plane);border-radius:5px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--acc)}
+ul{margin:0;padding-left:20px}
+.q{display:grid;gap:6px;margin-top:8px}
+.attrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.attrs div{background:var(--card);border-radius:6px;padding:6px 10px;font-size:14px}
+.attrs span{display:block;color:var(--mut);font-size:13px}
+.empty{color:var(--mut);padding:30px 10px;text-align:center}
+.flag{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--plane);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+.err{color:var(--bad);font-weight:600}
+.session{background:var(--acc);color:var(--accInk);border-radius:8px;padding:10px 14px;display:none;margin-bottom:14px;font-weight:600}
+.session.on{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+dialog{border:0;border-radius:12px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog form{padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.stars{display:flex;gap:6px}
+.stars button{min-width:44px;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.stars button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+@media(prefers-reduced-motion:no-preference){.primary{transition:filter .15s}.primary:hover{filter:brightness(.95)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Listing Copilot</h1>
+  <p>One photo + one note in Hindi, Hinglish or English → listings for Amazon, Flipkart, Meesho, Instagram and WhatsApp. Or paste a messy listing and get it fixed. Built for India's small sellers.</p>
+  <nav role="tablist">
+    <button role="tab" id="tab-make" aria-selected="true">Create listing</button>
+    <button role="tab" id="tab-tests" aria-selected="false">User test log</button>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+<section id="view-make">
+  <div class="session" id="sessBar"><span id="sessText"></span><span class="row"><button class="ghost" id="endSess" type="button">End session &amp; rate</button></span></div>
+  <div class="grid">
+    <div class="panel">
+      <h2>1. Tell us about the product</h2>
+      <div class="chips" role="radiogroup" aria-label="Mode" style="margin-top:12px">
+        <label><input type="radio" name="mode" id="mode-new" value="new" checked> New product</label>
+        <label><input type="radio" name="mode" id="mode-fix" value="fix"> Fix an existing listing</label>
+      </div>
+      <div id="fixBox" hidden>
+        <label for="existing">Paste the current title and description</label>
+        <textarea id="existing" placeholder="e.g. new stylish rayon short kurtis for women cottan kurti premium quality white kurti with blue embroidery trendy short kurti under 199"></textarea>
+      </div>
+      <label for="photo">Product photos (up to 3)</label>
+      <div class="drop" id="drop" tabindex="0" role="button">Tap to add photos, or drop them here
+        <input id="photo" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <label for="note">Describe it like you would to a customer</label>
+      <textarea id="note" placeholder="e.g. ye cotton kurti hai, pink colour, M L XL size available, festival ke liye perfect, washing machine mein dho sakte hain"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost mic" id="mic" type="button" aria-pressed="false" hidden>🎤 Speak instead</button>
+        <span class="hint" id="micHint"></span>
+      </div>
+      <label for="price">Your selling price (₹)</label>
+      <input id="price" type="number" inputmode="numeric" min="0" placeholder="e.g. 499">
+      <label>Where will you sell it?</label>
+      <div class="chips" id="channels">
+        <label><input type="checkbox" id="ch-mkt" value="marketplace" checked> Marketplaces (Amazon, Flipkart, Meesho, ONDC)</label>
+        <label><input type="checkbox" id="ch-ig" value="instagram" checked> Instagram</label>
+        <label><input type="checkbox" id="ch-wa" value="whatsapp" checked> WhatsApp</label>
+      </div>
+      <label for="lang">Listing language</label>
+      <select id="lang"><option value="en">English (marketplace standard)</option><option value="hi-en">English + Hindi</option></select>
+      <div class="row" style="margin-top:18px">
+        <button class="primary" id="go" type="button">Generate listing</button>
+        <button class="ghost" id="startSess" type="button">Start a user-test session</button>
+      </div>
+      <p class="hint" id="status" role="status"></p>
+    </div>
+
+    <div class="panel">
+      <h2>2. Your listing</h2>
+      <div id="result" class="out"><div class="empty">Add a photo and a short description, then press <b>Generate listing</b>. A sample is filled in so you can try it.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-tests" hidden>
+  <h2>User test log</h2>
+  <p class="hint">Every user-test session you run is saved here, so the numbers in your case study are real. Start a session from the Create tab before handing your phone or laptop to a seller.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="scroll"><table class="stack" id="sessTable"><thead><tr><th>When</th><th>Seller (alias)</th><th>Type</th><th>Time to listing</th><th>Copied?</th><th>Rating</th><th>Quality score</th><th>Regenerations</th><th>Quote</th></tr></thead><tbody></tbody></table></div>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="copyCsv" type="button">Copy all sessions as CSV</button><span class="hint" id="csvMsg"></span></div>
+  <p class="hint" id="dbMsg"></p>
+</section>
+</div></main>
+
+<dialog id="startDlg"><form method="dialog" id="startForm">
+  <h2>Start user-test session</h2>
+  <p class="hint">The timer starts now and stops when the seller copies a listing. Use an alias, not a real name.</p>
+  <label for="alias">Seller alias</label><input id="alias" placeholder="e.g. S1 - kurti reseller, Indore" required>
+  <label for="stype">Seller type</label>
+  <select id="stype"><option>Instagram / WhatsApp reseller</option><option>Meesho / marketplace seller</option><option>Local shop owner</option><option>Home business</option><option>Other</option></select>
+  <label for="prior">How do they write listings today?</label><input id="prior" placeholder="e.g. types it on phone, copies from other sellers">
+  <div class="row" style="margin-top:16px"><button class="primary" value="ok">Start timer</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="endDlg"><form method="dialog" id="endForm">
+  <h2>How useful was this?</h2>
+  <p class="hint">Ask the seller: "1 to 5, how likely would you use this for your next product?"</p>
+  <div class="stars" id="stars"></div>
+  <label for="quote">Their words (one quote)</label><textarea id="quote" style="min-height:70px" placeholder="What did they say? Good or bad."></textarea>
+  <label for="wouldPay">Would they pay ₹99/month for it?</label>
+  <select id="wouldPay"><option value="">Not asked</option><option>Yes</option><option>Maybe</option><option>No</option></select>
+  <div class="row" style="margin-top:16px"><button class="primary" value="ok">Save session</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const use = n => window.claude?.use ? window.claude.use(n) : Promise.resolve(null);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let images = [], last = null, sample = null, db = null, session = null, rating = 0, regenCount = 0, answers = {};
+
+
+/* ---------- example shown on first open (real Meesho seller text, fixed with this tool's rules) ---------- */
+const EXAMPLE = {
+  category: "Women Kurtis",
+  short_title: "White Embroidered Short Kurti - Blue Thread Work",
+  title: "White Short Kurti for Women with Blue Embroidery",
+  diagnosis: [
+    { issue: "Typos and merged words: 'womencottan', 'embroiderytrendy', 'lookunder'", fix: "Corrected and split" },
+    { issue: "'short kurti' repeated 3 times (keyword stuffing)", fix: "Used once in the title" },
+    { issue: "Fabric conflict: says both rayon and cotton", fix: "Fabric left out of title; seller asked to confirm" },
+    { issue: "'premium quality' and 'under 199' are not product details", fix: "Removed from title" }
+  ],
+  bullets: ["Bright white base with blue embroidery that stands out in photos", "Short length, easy to pair with jeans, leggings or palazzos", "Embroidered design adds detail without heavy work", "Fabric to be confirmed by seller before publishing"],
+  description: "A white short kurti with blue embroidery. Short length pairs easily with jeans or leggings. Fabric and size chart to be confirmed by the seller.",
+  attributes: { Colour: "White with blue embroidery", Length: "Short", Pattern: "Embroidered", Fabric: "To confirm (rayon or cotton?)" },
+  search_keywords: ["white short kurti", "embroidered kurti", "blue embroidery kurti", "short kurti for women", "white kurti"],
+  missing_info: [{ question: "Kurti ka fabric kya hai: rayon ya cotton?", why: "Wrong fabric is a top reason for returns" }, { question: "Kaun kaun se size available hain?", why: "Buyers filter by size" }],
+  risk_flags: ["Listing mentions both rayon and cotton: confirm before publishing to avoid 'not as described' returns"],
+  quality_score: 62,
+  score_reasons: ["Clear colour, length and pattern", "Fabric and sizes missing"],
+  instagram_caption: "White short kurti with blue embroidery\nPairs with jeans or leggings.\nDM to order!\n#kurti #shortkurti #embroideredkurti #ethnicwear #indianwear",
+  whatsapp_message: "New: White short kurti with blue embroidery. Reply with your size to order.",
+  price_check: ""
+};
+
+/* ---------- tabs ---------- */
+const show = v => {
+  $('view-make').hidden = v !== 'make'; $('view-tests').hidden = v !== 'tests';
+  $('tab-make').setAttribute('aria-selected', v === 'make'); $('tab-tests').setAttribute('aria-selected', v === 'tests');
+  if (v === 'tests') renderTests();
+};
+$('tab-make').onclick = () => show('make'); $('tab-tests').onclick = () => show('tests');
+
+/* ---------- sample note so the tool opens mid-use ---------- */
+$('note').value ||= 'ye cotton kurti hai, pink colour with white block print, sizes M L XL, festival aur office dono ke liye, washing machine safe';
+$('price').value ||= '499';
+setTimeout(() => { if (!last) { render(EXAMPLE); $('result').insertAdjacentHTML('afterbegin', '<p class="hint" style="margin:0">Example: a real Meesho seller listing, fixed by Listing Copilot. Press <b>Generate listing</b> to try your own.</p>'); } }, 0);
+
+/* ---------- photos ---------- */
+const shrink = file => new Promise((res, rej) => {
+  const img = new Image(); const url = URL.createObjectURL(file);
+  img.onload = () => {
+    const k = Math.min(1, 1024 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    c.toBlob(b => b ? res(b) : rej(new Error('image')), 'image/jpeg', .85);
+  };
+  img.onerror = rej; img.src = url;
+});
+const addFiles = async files => {
+  for (const f of [...files].filter(f => f.type.startsWith('image/')).slice(0, 3 - images.length)) {
+    try { images.push(await shrink(f)); } catch { }
+  }
+  $('thumbs').innerHTML = '';
+  images.forEach((b, i) => {
+    const im = document.createElement('img'); im.src = URL.createObjectURL(b); im.alt = 'Product photo ' + (i + 1);
+    im.title = 'Tap to remove'; im.onclick = () => { images.splice(i, 1); addFiles([]); };
+    $('thumbs').append(im);
+  });
+};
+$('drop').onclick = () => $('photo').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('photo').click(); } };
+$('photo').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('drop').ondragover = e => e.preventDefault();
+$('drop').ondrop = e => { e.preventDefault(); addFiles(e.dataTransfer.files); };
+
+/* ---------- mode ---------- */
+const fixMode = () => $('mode-fix').checked;
+const syncMode = () => { $('fixBox').hidden = !fixMode(); $('note').placeholder = fixMode() ? 'Optional: anything to add or correct (e.g. fabric is cotton, sizes M-XXL)' : 'e.g. ye cotton kurti hai, pink colour, M L XL size available, festival ke liye perfect, washing machine mein dho sakte hain'; };
+$('mode-new').onchange = syncMode; $('mode-fix').onchange = syncMode;
+
+/* ---------- prompt ---------- */
+const channels = () => [...document.querySelectorAll('#channels input:checked')].map(i => i.value);
+const buildPrompt = () => {
+  const extra = Object.entries(answers).filter(([, v]) => v.trim()).map(([q, a]) => `- Q: ${q}\n  A: ${a}`).join('\n');
+  return `You are a senior e-commerce catalog specialist for Indian marketplaces (Meesho, Amazon.in, Flipkart) and social selling (Instagram, WhatsApp).
+A small first-time seller gave you ${images.length ? images.length + ' product photo(s) and ' : ''}a note in Hindi/Hinglish/English. Create a listing that is accurate, specific and ready to paste.
+
+MODE: ${fixMode() ? 'FIX AN EXISTING LISTING. Diagnose its problems first, then rewrite it.' : 'NEW LISTING'}
+${fixMode() ? 'EXISTING LISTING: """' + $('existing').value.trim() + '"""' : ''}
+SELLER NOTE: """${$('note').value.trim()}"""
+SELLING PRICE: ${$('price').value ? '₹' + $('price').value : 'not given'}
+CHANNELS: ${channels().join(', ') || 'marketplace'}
+LANGUAGE: ${$('lang').value === 'hi-en' ? 'English listing plus a Hindi (Devanagari) version of the title and description' : 'English'}
+${extra ? 'SELLER ANSWERS TO YOUR EARLIER QUESTIONS:\n' + extra : ''}
+
+RULES
+- Never invent facts that are not in the photo or note (fabric, size chart, brand, warranty, certifications). If something important is unknown, ask it in missing_info instead.
+- short_title: max 60 characters, for product grid cards and voice assistants: [colour] [material] [style] [product] - [occasion or pack size]. It must make sense when read aloud.
+- title: full search title, max 150 characters: [Product type] + [key attribute] + [material] + [colour] + [use/occasion] + [pack size]. No ALL CAPS, no emojis, no "best quality", no keyword repetition.
+- If MODE is FIX: fill diagnosis with each problem found in the existing listing (typos, keyword stuffing, missing key details, misleading or unverifiable claims, wrong category), each as {"issue":"", "fix":""}. Never add facts that are not in the existing listing, the note or the photos.
+- 5 bullets, each starting with a benefit, concrete and scannable.
+- Flag anything that could get the listing rejected or cause returns (unclear size, misleading claim, restricted item, brand names you can't verify).
+- missing_info: max 4 questions, written in simple Hinglish, most important first, only things that matter for buyers or marketplace approval.
+- quality_score: 0-100, how complete and conversion-ready the listing is with the information available. List what would raise it.
+- Instagram caption: friendly, 2-4 short lines, max 5 relevant hashtags, include price if given. WhatsApp message: short, plain text, price, how to order.
+- price_check: one sentence on whether the price seems low/fair/high for this kind of product on Indian marketplaces, as a general guide only, and say it is approximate.
+
+Return ONLY JSON with this shape:
+{"category":"", "short_title":"", "title":"", "title_hi":"", "diagnosis":[{"issue":"", "fix":""}], "bullets":["",""], "description":"", "description_hi":"", "attributes":{"key":"value"}, "search_keywords":[""], "missing_info":[{"question":"", "why":""}], "risk_flags":[""], "quality_score":0, "score_reasons":[""], "instagram_caption":"", "whatsapp_message":"", "price_check":""}
+Leave title_hi and description_hi empty if Hindi was not requested. Leave instagram_caption or whatsapp_message empty if that channel was not selected.`;
+};
+
+/* ---------- generate ---------- */
+const setStatus = (t, err) => { $('status').textContent = t; $('status').className = 'hint' + (err ? ' err' : ''); };
+const generate = async () => {
+  if (fixMode() && !$('existing').value.trim()) { setStatus('Paste the current listing first.', true); return; }
+  if (!fixMode() && !$('note').value.trim() && !images.length) { setStatus('Add a photo or a description first.', true); return; }
+  if (!sample) sample = await use('sample');
+  if (!sample) { setStatus('AI is not available in this view. Open the page on claude.ai while signed in.', true); return; }
+  $('go').disabled = true; setStatus('Writing your listing… (10–30 s)');
+  const t0 = performance.now();
+  try {
+    const opts = { modelTier: 'default' };
+    if (images.length) {
+      const lim = await sample.limits().catch(() => ({}));
+      if (lim.images) opts.images = images; else setStatus('Photos are not supported here; using your description only…');
+    }
+    const v = await sample.json(buildPrompt(), opts);
+    if (last) regenCount++;
+    last = { ...v, _ms: Math.round(performance.now() - t0) };
+    render(last); setStatus(`Done in ${(last._ms / 1000).toFixed(1)} s.`);
+  } catch (e) {
+    setStatus(e?.code === 'not_granted' ? 'AI access was declined. Press Generate again to allow it.' : e?.code === 'rate_limited' ? 'Too many requests right now. Wait a minute and try again.' : 'Something went wrong. Try again.', true);
+  } finally { $('go').disabled = false; }
+};
+$('go').onclick = generate;
+
+/* ---------- render result ---------- */
+const copyBtn = (key, label = 'Copy') => `<button class="ghost" type="button" data-copy="${key}">${label}</button>`;
+const texts = {};
+const render = v => {
+  const score = Math.max(0, Math.min(100, Number(v.quality_score) || 0));
+  texts.title = v.title || ''; texts.title_hi = v.title_hi || ''; texts.short = v.short_title || '';
+  texts.bullets = (v.bullets || []).map(b => '• ' + b).join('\n');
+  texts.description = v.description || ''; texts.description_hi = v.description_hi || '';
+  texts.keywords = (v.search_keywords || []).join(', ');
+  texts.ig = v.instagram_caption || ''; texts.wa = v.whatsapp_message || '';
+  texts.all = [texts.title, '', texts.bullets, '', texts.description, '', 'Keywords: ' + texts.keywords].join('\n');
+  const attrs = Object.entries(v.attributes || {});
+  $('result').innerHTML = `
+    <div class="block"><h3>Listing quality</h3>
+      <div class="score"><b>${score}</b><div class="bar"><i style="width:${score}%"></i></div></div>
+      ${(v.score_reasons || []).length ? `<ul style="margin-top:8px">${v.score_reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    </div>
+    ${(v.diagnosis || []).filter(d => d.issue).length ? `<div class="block"><h3>What was wrong with the old listing</h3><ul>${v.diagnosis.filter(d => d.issue).map(d => `<li><b>${esc(d.issue)}</b>${d.fix ? ' → ' + esc(d.fix) : ''}</li>`).join('')}</ul></div>` : ''}
+    ${v.short_title ? `<div class="block"><h3><span>Short title · product cards &amp; voice</span>${copyBtn('short')}</h3><div style="font-size:18px;font-weight:600">${esc(v.short_title)}</div></div>` : ''}
+    ${(v.missing_info || []).length ? `<div class="block"><h3>A few questions to improve it</h3>
+      <div class="q">${v.missing_info.map((m, i) => `<label for="ans${i}" style="margin:6px 0 2px">${esc(m.question)}<span class="hint" style="display:block;font-weight:400">${esc(m.why || '')}</span></label><input id="ans${i}" data-q="${esc(m.question)}" value="${esc(answers[m.question] || '')}">`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="primary" type="button" id="regen">Update listing with answers</button></div></div>` : ''}
+    ${(v.risk_flags || []).length ? `<div class="block"><h3>Check before publishing</h3><ul>${v.risk_flags.map(r => `<li class="flag">${esc(r)}</li>`).join('')}</ul></div>` : ''}
+    <div class="block"><h3><span>Full title · search · ${esc(v.category || '')}</span>${copyBtn('title')}</h3><div>${esc(v.title)}</div>
+      ${v.title_hi ? `<div style="margin-top:6px">${esc(v.title_hi)}</div>` : ''}</div>
+    <div class="block"><h3>Key features ${copyBtn('bullets')}</h3><ul>${(v.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+    <div class="block"><h3>Description ${copyBtn('description')}</h3><div style="white-space:pre-wrap">${esc(v.description)}</div>
+      ${v.description_hi ? `<div style="white-space:pre-wrap;margin-top:8px">${esc(v.description_hi)}</div>` : ''}</div>
+    ${attrs.length ? `<div class="block"><h3>Attributes</h3><div class="attrs">${attrs.map(([k, val]) => `<div><span>${esc(k)}</span>${esc(val)}</div>`).join('')}</div></div>` : ''}
+    <div class="block"><h3>Search keywords ${copyBtn('keywords')}</h3><div>${esc(texts.keywords)}</div></div>
+    ${texts.ig ? `<div class="block"><h3>Instagram caption ${copyBtn('ig')}</h3><div style="white-space:pre-wrap">${esc(texts.ig)}</div></div>` : ''}
+    ${texts.wa ? `<div class="block"><h3>WhatsApp message ${copyBtn('wa')}</h3><div style="white-space:pre-wrap">${esc(texts.wa)}</div></div>` : ''}
+    ${v.price_check ? `<div class="block"><h3>Price check</h3><div>${esc(v.price_check)}</div></div>` : ''}
+    <div class="row">${copyBtn('all', 'Copy full marketplace listing')}</div>`;
+  $('regen')?.addEventListener('click', () => {
+    document.querySelectorAll('[data-q]').forEach(i => answers[i.dataset.q] = i.value);
+    generate();
+  });
+};
+$('result').addEventListener('click', async e => {
+  const k = e.target.dataset?.copy; if (!k) return;
+  try { await navigator.clipboard.writeText(texts[k] || ''); e.target.textContent = 'Copied ✓'; } catch { e.target.textContent = 'Select & copy manually'; }
+  setTimeout(() => e.target.textContent = k === 'all' ? 'Copy full marketplace listing' : 'Copy', 1500);
+  if (session && !session.copiedAt) { session.copiedAt = Date.now(); updateSessBar(); }
+});
+
+/* ---------- dictation ---------- */
+use('dictation').then(d => {
+  if (!d) return;
+  const mic = $('mic'); mic.hidden = false; let base = '';
+  d.onPartial(({ text }) => { $('note').value = (base + ' ' + text).trim(); });
+  d.onFinal(({ text }) => { base = (base + ' ' + text).trim(); $('note').value = base; });
+  d.onState(({ state }) => { const on = state === 'listening'; mic.setAttribute('aria-pressed', on); mic.textContent = on ? '■ Stop' : '🎤 Speak instead'; $('micHint').textContent = on ? 'Listening… speak in Hindi, Hinglish or English' : ''; });
+  mic.onclick = () => {
+    if (mic.getAttribute('aria-pressed') === 'true') { d.stop().catch(() => { }); return; }
+    base = $('note').value.trim();
+    d.start().catch(e => { $('micHint').textContent = e?.code === 'not_granted' ? 'Microphone not allowed; type instead.' : 'Could not start the mic.'; });
+  };
+});
+
+/* ---------- user-test sessions ---------- */
+const fmt = ms => ms == null ? '—' : ms < 60000 ? Math.round(ms / 1000) + ' s' : (ms / 60000).toFixed(1) + ' min';
+let tick = null;
+const updateSessBar = () => {
+  if (!session) { $('sessBar').classList.remove('on'); clearInterval(tick); return; }
+  $('sessBar').classList.add('on');
+  const el = (session.copiedAt || Date.now()) - session.start;
+  $('sessText').textContent = `Session: ${session.alias} · ${fmt(el)}${session.copiedAt ? ' · listing copied ✓' : ' · running'}`;
+};
+$('startSess').onclick = () => { $('startForm').reset(); $('startDlg').showModal(); };
+$('startDlg').addEventListener('close', () => {
+  if ($('startDlg').returnValue !== 'ok' || !$('alias').value.trim()) return;
+  session = { alias: $('alias').value.trim(), type: $('stype').value, prior: $('prior').value.trim(), start: Date.now() };
+  regenCount = 0; last = null; answers = {}; images = []; addFiles([]);
+  $('note').value = ''; $('price').value = '';
+  $('result').innerHTML = '<div class="empty">Hand over the device. The seller adds a photo, describes the product and generates the listing.</div>';
+  updateSessBar(); clearInterval(tick); tick = setInterval(updateSessBar, 1000);
+});
+const stars = $('stars');
+stars.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" aria-pressed="false" data-n="${n}">${n}</button>`).join('');
+stars.onclick = e => { const n = +e.target.dataset.n; if (!n) return; rating = n; [...stars.children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.n <= n)); };
+$('endSess').onclick = () => { rating = 0; [...stars.children].forEach(b => b.setAttribute('aria-pressed', false)); $('quote').value = ''; $('wouldPay').value = ''; $('endDlg').showModal(); };
+$('endDlg').addEventListener('close', async () => {
+  if ($('endDlg').returnValue !== 'ok' || !session) return;
+  const row = {
+    alias: session.alias, sellerType: session.type, prior: session.prior,
+    startedAt: new Date(session.start).toISOString(),
+    timeToListingMs: session.copiedAt ? session.copiedAt - session.start : null,
+    copied: !!session.copiedAt, rating: rating || null, quote: $('quote').value.trim(),
+    wouldPay: $('wouldPay').value, qualityScore: last ? Number(last.quality_score) || null : null,
+    regenerations: regenCount, aiLatencyMs: last?._ms ?? null, hadPhoto: images.length > 0
+  };
+  session = null; updateSessBar();
+  if (!db) db = await use('db');
+  if (!db) { setStatus('Could not save: storage unavailable in this view. Note the numbers by hand.', true); return; }
+  try { await db.collection('sessions').doc('s_' + Date.now()).set(row); setStatus('Session saved to the User test log.'); }
+  catch { setStatus('Could not save the session. Note the numbers by hand.', true); }
+});
+
+/* ---------- test log ---------- */
+let rows = [], unsub = null;
+const median = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const renderTests = async () => {
+  if (!db) db = await use('db');
+  if (!db) { $('dbMsg').textContent = 'Saved sessions are only available on claude.ai while signed in.'; return; }
+  if (!unsub) {
+    const timer = setTimeout(() => $('dbMsg').textContent = 'Still loading sessions…', 10000);
+    unsub = db.collection('sessions').onSnapshot(snap => {
+      clearTimeout(timer); $('dbMsg').textContent = '';
+      rows = snap.docs.map(d => d.data()).sort((a, b) => a.startedAt < b.startedAt ? 1 : -1); draw();
+    }, () => { clearTimeout(timer); $('dbMsg').textContent = 'Could not load sessions.'; });
+  } else draw();
+};
+const draw = () => {
+  const n = rows.length, done = rows.filter(r => r.copied).length;
+  const rated = rows.filter(r => r.rating), avgR = rated.length ? rated.reduce((s, r) => s + r.rating, 0) / rated.length : null;
+  const med = median(rows.filter(r => r.copied).map(r => r.timeToListingMs));
+  const q = rows.filter(r => r.qualityScore != null), avgQ = q.length ? q.reduce((s, r) => s + r.qualityScore, 0) / q.length : null;
+  const pay = rows.filter(r => r.wouldPay), payYes = pay.filter(r => r.wouldPay === 'Yes').length;
+  const k = [
+    [n, 'sessions run'],
+    [n ? Math.round(100 * done / n) + '%' : '—', 'task success (listing copied)'],
+    [fmt(med), 'median time to listing'],
+    [avgR ? avgR.toFixed(1) + ' / 5' : '—', 'avg "would use again"'],
+    [avgQ ? Math.round(avgQ) : '—', 'avg AI quality score'],
+    [pay.length ? `${payYes}/${pay.length}` : '—', 'would pay ₹99/month']
+  ];
+  $('kpis').innerHTML = k.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('sessTable').tBodies[0].innerHTML = n ? rows.map(r => `<tr><td>${esc(new Date(r.startedAt).toLocaleString())}</td><td>${esc(r.alias)}</td><td>${esc(r.sellerType)}</td><td>${esc(fmt(r.timeToListingMs))}</td><td>${r.copied ? 'Yes' : 'No'}</td><td>${esc(r.rating ?? '—')}</td><td>${esc(r.qualityScore ?? '—')}</td><td>${esc(r.regenerations)}</td><td>${esc(r.quote)}</td></tr>`).join('')
+    : '<tr><td colspan="9" class="empty">No sessions yet. Run your first one from the Create tab.</td></tr>';
+};
+$('copyCsv').onclick = async () => {
+  const cols = ['startedAt', 'alias', 'sellerType', 'prior', 'timeToListingMs', 'copied', 'rating', 'wouldPay', 'qualityScore', 'regenerations', 'aiLatencyMs', 'hadPhoto', 'quote'];
+  const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+  try { await navigator.clipboard.writeText(csv); $('csvMsg').textContent = `Copied ${rows.length} rows.`; } catch { $('csvMsg').textContent = 'Copy failed.'; }
+};
+addEventListener('claude:export', e => e.detail.setRows('#sessTable', rows.map(r => ({ When: r.startedAt, Seller: r.alias, Type: r.sellerType, 'Time to listing': fmt(r.timeToListingMs), Copied: r.copied ? 'Yes' : 'No', Rating: r.rating ?? '', Quality: r.qualityScore ?? '', Quote: r.quote }))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

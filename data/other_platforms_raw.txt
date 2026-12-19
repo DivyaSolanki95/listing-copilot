@@ -1,0 +1,60 @@
+ajio|women_jeans|DNMX|DNMX Women Washed Wide-Leg Jeans
+ajio|women_jeans|Buda Jeans Co|Buda Jeans Co Women Washed Wide-Leg Jeans
+ajio|women_jeans|DNMX|DNMX Women Lightly Washed Straight Jeans
+ajio|women_jeans|DNMX|DNMX Women Mid-Rise Wide-Leg Jeans
+ajio|women_jeans|KASHIANXSTYLE|KASHIANXSTYLE Women Western Wear Boyfriend High-Rise Clean Jeans
+ajio|women_jeans|DNMX|DNMX Women Mid-Rise Skinny Jeggings
+ajio|women_jeans|KOTTY|KOTTY High Rise Straight Jeans
+ajio|women_jeans|KASHIANXSTYLE|KASHIANXSTYLE Women High-Rise Boyfriend Jeans
+ajio|women_jeans|COSMIC|COSMIC Women Bootcut Jeans with 5-Pocket Styling
+ajio|women_jeans|DNMX|DNMX Women Mid-Rise Skinny Solid Clean Jeggings
+ajio|women_jeans|KASHIANXSTYLE|KASHIANXSTYLE Women High Rise Bootcut Jeans
+ajio|women_jeans|MERCEL|MERCEL Women High-Rise Relaxed Fit Jeans
+ajio|women_jeans|KOTTY|KOTTY High-Rise Straight Jeans
+ajio|women_jeans|Shein|Shein Women Full Length Stone Wash Flared Jeans
+ajio|women_jeans|Miss Chase A+|Miss Chase A+ Women Plus Bootcut Denim Jeans
+ajio|women_jeans|KOTTY|KOTTY High-Rise Wide Jeans
+ajio|women_jeans|KASHIANXSTYLE|KASHIANXSTYLE Women Acid Wash High-Rise Wide-Leg Jeans
+ajio|women_jeans|MERCEL|MERCEL Women High-Rise Relaxed Fit Jeans
+ajio|women_jeans|Buda Jeans Co|Buda Jeans Co Women High-Rise Washed Wide-Leg Jeans
+ajio|women_jeans|Shein|Shein Women Full Length Frayed Hem Clean Wash Straight Jeans
+ajio|women_tshirts|DNMX|DNMX Women Typographic Print Round-Neck T-Shirt
+ajio|women_tshirts|Decathlon|Decathlon Wedze - Women BL100 Moisture Control Skiing Thermal
+ajio|women_tshirts|DNMX|DNMX Women Garfield Print Oversized Crew-Neck T-Shirt
+ajio|women_tshirts|SUPERDRY|SUPERDRY ATH ESS Cropped Striped Rugby Regular Fit T-Shirt
+ajio|women_tshirts|YOUSTA|YOUSTA Women Washed Oversized Crew-Neck T-Shirt
+ajio|women_tshirts|DNMX|DNMX Women Typographic Print Regular Fit Crew-Neck T-Shirt
+ajio|women_tshirts|U.S. Polo Assn.|U.S. Polo Assn. On The Go Boxy Fit Solid Lounge T-Shirt
+ajio|women_tshirts|VIOUR|VIOUR Women Ribbed Regular Fit Henley-Neck T-Shirt
+ajio|women_tshirts|RIO BASIC|RIO BASIC Women Relaxed Fit Crew-Neck T-Shirt
+ajio|women_tshirts|MAX|MAX Women Print Regular Fit Round-Neck T-Shirt
+ajio|women_tshirts|Hellcat|Hellcat Women Pack of 2 Graphic Print Round-Neck T-Shirts
+ajio|women_tshirts|RIO BASIC|RIO BASIC Women Daisy Boxy Fit Crew-Neck T-Shirt
+ajio|women_tshirts|U.S. Polo Assn.|U.S. Polo Assn. Women Typographic Print Regular Fit Crew-Neck T-shirt
+ajio|women_tshirts|DNMX|DNMX Women Floral Print Boxy Fit Crew-Neck T-Shirt
+ajio|women_tshirts|RIO BASIC|RIO BASIC Women Boxy Fit Round-Neck T-Shirt
+ajio|women_tshirts|Shein|Shein Women Short Sleeve Typographic Chest Print Crew Tshirt
+ajio|women_tshirts|DNMX|DNMX Women Floral Print Boxy Fit Round-Neck T-Shirt
+ajio|women_tshirts|MAX|MAX Typographic Print Regular Fit Polo T-Shirt
+ajio|women_tshirts|MAX|MAX Women Lace Detail T-Shirt
+ajio|women_tshirts|Free Authority|Free Authority Nirvana - Women Graphic Print Regular Fit Cotton T-Shirt
+nykaa|bronzer|Rare Beauty|Rare Beauty Warm Wishes Effortless Bronzer
+nykaa|bronzer|Revolution|Revolution Relove Super Bronzer
+nykaa|bronzer|PAC|PAC Spotlight Bronzer - Lightweight Matte Bronzer, Long-Lasting Buildable Formula
+nykaa|bronzer|Coloressence|Coloressence Matte Sculpting Bronzer Contour Powder Highlighter for Face Sculpting Sun Kissed Look Bronzer
+nykaa|bronzer|Insight Cosmetics|Insight Cosmetics Highlight+Bronzer+Blush
+nykaa|bronzer|MARS|MARS All I Need Makeup Kit
+nykaa|bronzer|SUGAR|SUGAR Contour De Force Face Palette
+nykaa|bronzer|Benefit Cosmetics|Benefit Cosmetics Hoola Matte Bronzer For Contouring - Brown
+nykaa|bronzer|Rare Beauty|Rare Beauty Warm Wishes Soft Matte Powder Bronzer
+nykaa|bronzer|MORPHE|MORPHE Sudden Heat Creamy Bronzer Stick
+nykaa|bronzer|PAC|PAC Spotlight Bronzer X2 - Lightweight Matte Powder Bronzer
+nykaa|bronzer|Makeup Revolution|Makeup Revolution Bronze Icon
+nykaa|bronzer|SUGAR|SUGAR Complete Makeup Kit - Medium
+nykaa|bronzer|PIXI|PIXI On The Glow Bronze
+nykaa|bronzer|Daily Life Forever52|Daily Life Forever52 Academic Bronzer
+nykaa|bronzer|Makeup Revolution|Makeup Revolution Superdewy Liquid Bronzer
+nykaa|bronzer|Charlotte Tilbury|Charlotte Tilbury Airbrush Bronzer
+nykaa|bronzer|Trouble Maker|Trouble Maker Rascal Powder Bronzer
+nykaa|bronzer|Nykaa Cosmetics|Nykaa Cosmetics Glow Goals! Shimmer Brick Highlighter Palette
+nykaa|bronzer|Trouble Maker|Trouble Maker Overcooked Baked Bronzer
